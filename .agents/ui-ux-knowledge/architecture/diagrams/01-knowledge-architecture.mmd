@@ -1,0 +1,18 @@
+flowchart TB
+  R[Design / Frontend Request] --> C[Task Classification]
+  C --> PC[Project Context]
+  C --> KI[Knowledge Index]
+  PC --> DC[Decision Context]
+  KI --> KA[Relevant Knowledge Articles]
+  KA --> DC
+  DC --> WHY[WHY: Principles / Laws]
+  DC --> WHEN[WHEN: Patterns / Guidelines]
+  DC --> HOW[HOW: Design System / Implementation]
+  DC --> VERIFY[VERIFY: Examples / Checklists]
+  WHY --> DR[Design Decision Record]
+  WHEN --> DR
+  HOW --> DR
+  VERIFY --> DR
+  DR --> BUILD[Design / UI Implementation]
+  BUILD --> REVIEW[Review & Validation]
+  REVIEW --> GAP[Knowledge Gap / Curation Proposal]

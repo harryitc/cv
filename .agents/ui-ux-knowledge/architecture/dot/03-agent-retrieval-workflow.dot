@@ -1,0 +1,42 @@
+digraph "Agent Retrieval & Design Workflow" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Agent Retrieval & Design Workflow" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	request [label="Incoming Request" color="#60a5fa" fillcolor="#eff6ff"]
+	extract [label="Extract goal, task, domain, constraints"]
+	type [label="Classify task
+Page / Component / Interaction / Visual / Code" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	request -> extract
+	extract -> type
+	page [label="Page Pattern" color="#4ade80" fillcolor="#f0fdf4"]
+	type -> page
+	component [label="Component Guideline" color="#4ade80" fillcolor="#f0fdf4"]
+	type -> component
+	interaction [label="Interaction Pattern" color="#4ade80" fillcolor="#f0fdf4"]
+	type -> interaction
+	visual [label="Visual Design + Evaluation" color="#4ade80" fillcolor="#f0fdf4"]
+	type -> visual
+	code [label="Design System + Frontend" color="#4ade80" fillcolor="#f0fdf4"]
+	type -> code
+	context [label="Load Project Context + Index"]
+	page -> context
+	component -> context
+	interaction -> context
+	visual -> context
+	code -> context
+	principles [label="Retrieve relevant principles, IA, accessibility, responsive"]
+	compare [label="Compare options, constraints, and trade-offs"]
+	record [label="Record decision + article IDs" color="#8b5cf6" fillcolor="#ede9fe"]
+	implement [label="Design / Implement" color="#06b6d4" fillcolor="#ecfeff"]
+	check [label="Run relevant checklists"]
+	issue [label="Critical issue?" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	deliver [label="Deliver + note knowledge gaps" color="#22c55e" fillcolor="#dcfce7"]
+	context -> principles
+	principles -> compare
+	compare -> record
+	record -> implement
+	implement -> check
+	check -> issue
+	issue -> deliver [label=No]
+	issue -> compare [label=Yes color="#dc2626"]
+}

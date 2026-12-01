@@ -1,0 +1,9 @@
+flowchart TD
+  Q[User task] --> FILTER[Filter by category, type, discipline, applies_to]
+  FILTER --> STATUS[Exclude deprecated; prefer verified / reviewed]
+  STATUS --> MATCH[Semantic + keyword relevance]
+  MATCH --> TOP[Select 3–7 relevant articles]
+  TOP --> RELATED[Follow related links only when needed]
+  RELATED --> READ[Read full relevant sections]
+  READ --> SYNTH[Summarize decisions, caveats, evidence]
+  SYNTH --> RECORD[Record article IDs in decision record]

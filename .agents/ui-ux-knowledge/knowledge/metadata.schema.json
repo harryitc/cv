@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ui-ux-knowledge-metadata.schema.json",
+  "title": "UI/UX Knowledge Article Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "type",
+    "category",
+    "disciplines",
+    "status",
+    "version",
+    "updated",
+    "summary",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 3 },
+    "type": {
+      "enum": [
+        "principle",
+        "law",
+        "heuristic",
+        "concept",
+        "pattern",
+        "component-guideline",
+        "page-pattern",
+        "design-system-spec",
+        "implementation-guide",
+        "checklist",
+        "case-study",
+        "reference"
+      ]
+    },
+    "category": {
+      "enum": [
+        "00-foundations",
+        "01-ux-principles-laws",
+        "02-information-architecture",
+        "03-interaction-patterns",
+        "04-visual-design",
+        "05-component-guidelines",
+        "06-page-patterns",
+        "07-design-system",
+        "08-accessibility-responsive",
+        "09-frontend-implementation",
+        "10-design-evaluation",
+        "11-domain-patterns"
+      ]
+    },
+    "disciplines": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "UX",
+          "UI",
+          "Interaction",
+          "InformationArchitecture",
+          "DesignSystem",
+          "Accessibility",
+          "Responsive",
+          "Frontend"
+        ]
+      }
+    },
+    "status": { "enum": ["draft", "reviewed", "verified", "deprecated"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "created": { "type": "string", "format": "date" },
+    "updated": { "type": "string", "format": "date" },
+    "reviewed": { "type": "string", "format": "date" },
+    "review_due": { "type": "string", "format": "date" },
+    "summary": { "type": "string", "minLength": 20 },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "applies_to": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "evidence_level": {
+      "enum": [
+        "official_standard",
+        "primary_research",
+        "authoritative_guidance",
+        "secondary_research",
+        "practitioner_guidance",
+        "illustrative_example",
+        "not_assessed"
+      ]
+    },
+    "confidence": { "enum": ["high", "medium", "low", "not_assessed"] },
+    "owner": { "type": "string" },
+    "related": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "supersedes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "publisher", "url", "source_type"],
+        "properties": {
+          "title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "published": { "type": "string" },
+          "accessed": { "type": "string", "format": "date" },
+          "source_type": {
+            "enum": [
+              "official_standard",
+              "primary_research",
+              "authoritative_guidance",
+              "secondary_research",
+              "practitioner_guidance",
+              "illustrative_example"
+            ]
+          },
+          "supports": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["reviewed", "verified"] } } },
+      "then": {
+        "required": ["reviewed", "evidence_level", "confidence", "sources"],
+        "properties": { "sources": { "minItems": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "deprecated" } } },
+      "then": { "required": ["supersedes"] }
+    }
+  ]
+}

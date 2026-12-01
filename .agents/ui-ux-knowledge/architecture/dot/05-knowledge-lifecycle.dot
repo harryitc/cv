@@ -1,0 +1,15 @@
+digraph "Knowledge Article Lifecycle" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Knowledge Article Lifecycle" labelloc=t nodesep=0.35 pad=0.25 rankdir=LR ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	draft [label=Draft fillcolor="#f8fafc"]
+	reviewed [label=Reviewed color="#60a5fa" fillcolor="#dbeafe"]
+	verified [label=Verified color="#22c55e" fillcolor="#dcfce7"]
+	deprecated [label=Deprecated color="#ef4444" fillcolor="#fee2e2"]
+	draft -> reviewed [label="expert review"]
+	reviewed -> verified [label="sources / standards checked"]
+	reviewed -> draft [label=revision]
+	verified -> reviewed [label="re-review"]
+	reviewed -> deprecated [label=replaced]
+	verified -> deprecated [label="obsolete / changed"]
+}

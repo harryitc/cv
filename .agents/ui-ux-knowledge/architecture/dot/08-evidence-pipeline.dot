@@ -1,0 +1,32 @@
+digraph "Evidence & Source Validation Pipeline" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Evidence & Source Validation Pipeline" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	claim [label="Design claim / recommendation" color="#60a5fa" fillcolor="#eff6ff"]
+	kind [label="Classify claim type" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	claim -> kind
+	standard [label="Official standard / specification" color="#4ade80" fillcolor="#f0fdf4"]
+	kind -> standard
+	platform [label="Official platform documentation" color="#4ade80" fillcolor="#f0fdf4"]
+	kind -> platform
+	research [label="Primary research / credible synthesis" color="#4ade80" fillcolor="#f0fdf4"]
+	kind -> research
+	practice [label="Practitioner guidance" color="#4ade80" fillcolor="#f0fdf4"]
+	kind -> practice
+	example [label="Illustration / case study" color="#4ade80" fillcolor="#f0fdf4"]
+	kind -> example
+	scope [label="Verify date, scope, applicability and limitations"]
+	standard -> scope
+	platform -> scope
+	research -> scope
+	practice -> scope
+	example -> scope
+	evidence [label="Assign evidence level + confidence + caveats" color="#8b5cf6" fillcolor="#ede9fe"]
+	article [label="Store source and claim mapping in article"]
+	review [label="Human review / governance"]
+	status [label="Set draft / reviewed / verified" color="#22c55e" fillcolor="#dcfce7"]
+	scope -> evidence
+	evidence -> article
+	article -> review
+	review -> status
+}

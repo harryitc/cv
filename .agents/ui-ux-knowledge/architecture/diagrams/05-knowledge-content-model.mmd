@@ -1,0 +1,8 @@
+erDiagram
+  CATEGORY ||--o{ ARTICLE : contains
+  ARTICLE }o--o{ DISCIPLINE : tagged_with
+  ARTICLE }o--o{ ARTICLE : related_to
+  ARTICLE ||--o{ SOURCE : cites
+  ARTICLE ||--o{ EXAMPLE : illustrates
+  PROJECT_CONTEXT }o--o{ ARTICLE : applies_or_overrides
+  ARTICLE }o--o{ CHECKLIST : evaluated_by

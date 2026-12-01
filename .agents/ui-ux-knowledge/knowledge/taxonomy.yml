@@ -1,0 +1,101 @@
+version: 1
+name: UI-UX Knowledge Taxonomy
+purpose: >-
+  Classify reusable design knowledge by the problem it solves, while keeping
+  knowledge type separate from design discipline.
+
+knowledge_types:
+  - principle
+  - law
+  - heuristic
+  - concept
+  - pattern
+  - component-guideline
+  - page-pattern
+  - design-system-spec
+  - implementation-guide
+  - checklist
+  - case-study
+  - reference
+
+disciplines:
+  UX:
+    description: User goals, usability, comprehension, efficiency, confidence, and overall experience.
+  UI:
+    description: Visual presentation, layout, hierarchy, typography, color, spacing, and visual states.
+  Interaction:
+    description: User actions, system responses, transitions, controls, and interaction behavior.
+  InformationArchitecture:
+    description: Organization, labeling, navigation, and relationships between information.
+  DesignSystem:
+    description: Shared design language, tokens, components, patterns, and governance.
+  Accessibility:
+    description: Inclusive use, assistive technology, keyboard access, and applicable accessibility standards.
+  Responsive:
+    description: Adaptation to viewport sizes, input modes, and device constraints.
+  Frontend:
+    description: Technical implementation of UI behavior, structure, styling, and performance.
+
+categories:
+  - id: 00-foundations
+    title: Foundations
+    path: 00-foundations
+  - id: 01-ux-principles-laws
+    title: UX Principles & Laws
+    path: 01-ux-principles-laws
+  - id: 02-information-architecture
+    title: Information Architecture
+    path: 02-information-architecture
+  - id: 03-interaction-patterns
+    title: Interaction Design Patterns
+    path: 03-interaction-patterns
+  - id: 04-visual-design
+    title: Visual Design Principles
+    path: 04-visual-design
+  - id: 05-component-guidelines
+    title: UI Component Guidelines
+    path: 05-component-guidelines
+  - id: 06-page-patterns
+    title: Page & Layout Patterns
+    path: 06-page-patterns
+  - id: 07-design-system
+    title: Design System
+    path: 07-design-system
+  - id: 08-accessibility-responsive
+    title: Accessibility & Responsive Design
+    path: 08-accessibility-responsive
+  - id: 09-frontend-implementation
+    title: Frontend Implementation
+    path: 09-frontend-implementation
+  - id: 10-design-evaluation
+    title: Design Evaluation
+    path: 10-design-evaluation
+  - id: 11-domain-patterns
+    title: Domain-specific Patterns
+    path: 11-domain-patterns
+
+status:
+  - draft
+  - reviewed
+  - verified
+  - deprecated
+
+evidence_levels:
+  official_standard:
+    description: Published standard or formal specification from its maintaining body.
+  primary_research:
+    description: Original research, experiment, or study directly relevant to the claim.
+  authoritative_guidance:
+    description: Guidance from a recognized specialist organization or platform design team.
+  secondary_research:
+    description: Credible synthesis or review of primary research.
+  practitioner_guidance:
+    description: Professional recommendation, experience report, or established practice without strong direct evidence.
+  illustrative_example:
+    description: Example used to explain a concept; not evidence that the approach is universally best.
+
+rules:
+  - Knowledge type and discipline are separate fields.
+  - One article should have one primary category and may have multiple related disciplines.
+  - Laws and heuristics must include scope, caveats, and evidence level.
+  - Project-specific tokens and conventions belong in projects/, not in shared knowledge.

@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph Shared[Shared Knowledge]
+    P[Principles / Laws]
+    PT[Patterns / Component Guidelines]
+    DS[General Design System Guidance]
+    A[Accessibility / Standards]
+  end
+  subgraph Project[Project Context]
+    BR[Business Rules & User Roles]
+    PD[Approved Project Design System]
+    FC[Framework / Platform Constraints]
+    EX[Approved Exceptions & Decisions]
+  end
+  Shared --> MERGE[Resolve applicable guidance]
+  Project --> MERGE
+  MERGE --> PRIORITY[Apply precedence]
+  PRIORITY --> OUT[Project-specific design decision]
+  PRIORITY -.-> P1[1. Laws, standards, security, platform constraints]
+  PRIORITY -.-> P2[2. Business requirements and user workflows]
+  PRIORITY -.-> P3[3. Approved project design system and conventions]
+  PRIORITY -.-> P4[4. Reviewed / verified shared patterns]
+  PRIORITY -.-> P5[5. General principles and heuristics]

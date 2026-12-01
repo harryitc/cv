@@ -1,0 +1,21 @@
+flowchart TD
+  A[What is the user trying to do?] --> B{Need to choose among options?}
+  B -->|Yes| C{Few simple options?}
+  C -->|Yes| D[Radio / Select]
+  C -->|No| E[Searchable Select / Combobox / Dedicated chooser]
+  B -->|No| F{Need to view or edit structured records?}
+  F -->|Yes| G{Compare many rows / columns?}
+  G -->|Yes| H[Data Table / Data Grid]
+  G -->|No| I[Card / List / Detail layout]
+  F -->|No| J{Is the task short and contextual?}
+  J -->|Yes| K{Need to keep page context visible?}
+  K -->|Yes| L[Drawer / Side Panel]
+  K -->|No| M[Dialog / Modal]
+  J -->|No| N[Dedicated Page / Multi-step Flow]
+  D --> O[Validate states, accessibility, responsive behavior]
+  E --> O
+  H --> O
+  I --> O
+  L --> O
+  M --> O
+  N --> O

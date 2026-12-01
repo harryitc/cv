@@ -1,0 +1,40 @@
+digraph "Component / Pattern Selection Flow" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Component / Pattern Selection Flow" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	goal [label="Identify user task / need" color="#60a5fa" fillcolor="#eff6ff"]
+	choice [label="Choose among options?" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	goal -> choice
+	simple [label="Few simple options?
+Radio / Select" color="#4ade80" fillcolor="#f0fdf4"]
+	complex [label="Many options?
+Searchable Select / Combobox / Chooser" color="#4ade80" fillcolor="#f0fdf4"]
+	choice -> simple [label=Yes]
+	choice -> complex [label="Yes, many"]
+	records [label="Structured records?" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	choice -> records [label=No]
+	table [label="Compare many rows / columns?
+Data Table / Grid" color="#4ade80" fillcolor="#f0fdf4"]
+	cards [label="List / Cards / Detail layout" color="#4ade80" fillcolor="#f0fdf4"]
+	records -> table [label=Yes]
+	records -> cards [label=No]
+	context [label="Short contextual task?" color="#f59e0b" fillcolor="#fef3c7" shape=diamond]
+	records -> context [label="Not records"]
+	drawer [label="Need to keep background context?
+Drawer / Side Panel" color="#4ade80" fillcolor="#f0fdf4"]
+	modal [label="Focused short task
+Dialog / Modal" color="#4ade80" fillcolor="#f0fdf4"]
+	page [label="Long / complex workflow
+Dedicated Page / Multi-step Flow" color="#4ade80" fillcolor="#f0fdf4"]
+	context -> drawer [label=Yes]
+	context -> modal [label="No, short"]
+	context -> page [label="No, complex"]
+	validate [label="Validate states, accessibility, responsive behavior" color="#8b5cf6" fillcolor="#ede9fe"]
+	simple -> validate
+	complex -> validate
+	table -> validate
+	cards -> validate
+	drawer -> validate
+	modal -> validate
+	page -> validate
+}

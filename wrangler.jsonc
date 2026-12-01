@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "harryitc-cv",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+  // Khi zone harryitc.io.vn đã trỏ Nameservers về Cloudflare của bạn,
+  // bạn có thể gắn Custom Domain trực tiếp trên Cloudflare Dashboard
+  // hoặc bỏ comment khối "routes" dưới đây rồi chạy `npm run deploy`:
+  // ,
+  // "routes": [
+  //   { "pattern": "harryitc.io.vn", "custom_domain": true },
+  //   { "pattern": "www.harryitc.io.vn", "custom_domain": true }
+  // ]
+}

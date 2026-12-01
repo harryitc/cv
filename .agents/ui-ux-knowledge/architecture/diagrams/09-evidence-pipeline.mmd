@@ -1,0 +1,16 @@
+flowchart TD
+  CLAIM[Design claim / recommendation] --> TYPE{What kind of claim?}
+  TYPE -->|Legal / accessibility standard| STD[Official standard / specification]
+  TYPE -->|Platform behavior| DOC[Official platform documentation]
+  TYPE -->|Behavioral / UX claim| RES[Primary research or credible synthesis]
+  TYPE -->|Practice recommendation| PRAC[Practitioner guidance]
+  TYPE -->|Illustration only| EX[Example / case study]
+  STD --> SCOPE[Check date, scope, applicability]
+  DOC --> SCOPE
+  RES --> SCOPE
+  PRAC --> SCOPE
+  EX --> SCOPE
+  SCOPE --> EVIDENCE[Assign evidence_level + confidence + caveats]
+  EVIDENCE --> ARTICLE[Store in article with source and claim mapping]
+  ARTICLE --> REVIEW[Human review]
+  REVIEW --> STATUS[Set draft / reviewed / verified]

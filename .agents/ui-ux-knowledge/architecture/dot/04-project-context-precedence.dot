@@ -1,0 +1,27 @@
+digraph "Project Context & Decision Precedence" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Project Context & Decision Precedence" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	shared [label="Shared Knowledge
+Principles • Patterns • Guidelines" color="#60a5fa" fillcolor="#eff6ff"]
+	project [label="Project Context
+Business • Approved DS • Tech constraints" color="#4ade80" fillcolor="#f0fdf4"]
+	merge [label="Resolve applicability & conflicts"]
+	shared -> merge
+	project -> merge
+	subgraph cluster_priority {
+		color="#94a3b8" fontname=Arial fontsize=11 label="Decision precedence (highest to lowest)" style="rounded,dashed"
+		p1 [label="1. Laws, standards, security, platform constraints" fillcolor="#f8fafc"]
+		p2 [label="2. Business requirements & user workflows" fillcolor="#f8fafc"]
+		p3 [label="3. Approved project design system" fillcolor="#f8fafc"]
+		p4 [label="4. Reviewed / verified shared patterns" fillcolor="#f8fafc"]
+		p5 [label="5. General principles & heuristics" fillcolor="#f8fafc"]
+		p1 -> p2
+		p2 -> p3
+		p3 -> p4
+		p4 -> p5
+	}
+	merge -> p1
+	decision [label="Project-specific design decision" color="#8b5cf6" fillcolor="#ede9fe"]
+	p5 -> decision
+}

@@ -1,0 +1,13 @@
+flowchart TB
+  PAGE[Page Pattern: e.g. Listing Page]
+  PAGE --> HEADER[Page Header: title, context, primary action]
+  PAGE --> TOOLBAR[Toolbar: search, filters, view options]
+  PAGE --> CONTENT[Main Content: table, cards, chart, form]
+  PAGE --> SUPPORT[Supporting Info: summary, help, metadata]
+  PAGE --> STATES[Page States: loading, empty, error, success, partial]
+  CONTENT --> COMPONENTS[Component Guidelines]
+  TOOLBAR --> INTERACTION[Interaction Patterns]
+  HEADER --> HIERARCHY[Visual Hierarchy & Content Rules]
+  STATES --> FEEDBACK[Feedback / State Guidelines]
+  PAGE --> A11Y[Accessibility & Responsive Requirements]
+  PAGE --> DS[Project Design System & Tokens]

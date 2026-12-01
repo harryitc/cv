@@ -1,0 +1,42 @@
+digraph "Knowledge Base Architecture" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Knowledge Base Architecture" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	node [color="#60a5fa" fillcolor="#eff6ff"]
+	req [label="Design / Frontend Request"]
+	class [label="Task Classification"]
+	req -> class
+	ctx [label="Project Context" color="#4ade80" fillcolor="#f0fdf4"]
+	idx [label="Knowledge Index" color="#4ade80" fillcolor="#f0fdf4"]
+	class -> ctx
+	class -> idx
+	articles [label="Relevant Knowledge Articles"]
+	idx -> articles
+	ctx -> articles [label=constraints]
+	subgraph cluster_layers {
+		color="#94a3b8" fontname=Arial fontsize=11 label="Four knowledge layers" style="rounded,dashed"
+		why [label="WHY
+Principles & Laws" color="#f59e0b" fillcolor="#fef3c7"]
+		when [label="WHEN
+Patterns & Guidelines" color="#f59e0b" fillcolor="#fef3c7"]
+		how [label="HOW
+Design System & Implementation" color="#f59e0b" fillcolor="#fef3c7"]
+		verify [label="VERIFY
+Examples & Checklists" color="#f59e0b" fillcolor="#fef3c7"]
+	}
+	articles -> why
+	articles -> when
+	articles -> how
+	articles -> verify
+	decision [label="Design Decision Record" color="#8b5cf6" fillcolor="#ede9fe"]
+	why -> decision
+	when -> decision
+	how -> decision
+	verify -> decision
+	build [label="Design / UI Implementation" color="#06b6d4" fillcolor="#ecfeff"]
+	review [label="Review & Validation" color="#06b6d4" fillcolor="#ecfeff"]
+	gap [label="Knowledge Gap / Curation Proposal" fillcolor="#f1f5f9"]
+	decision -> build
+	build -> review
+	review -> gap [label=feedback]
+}

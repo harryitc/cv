@@ -1,0 +1,23 @@
+flowchart TB
+  UX[UX: goals, tasks, usability, experience]
+  UI[UI / Visual Design: hierarchy, layout, type, color]
+  IX[Interaction Design: actions, states, feedback]
+  IA[Information Architecture: structure, labels, navigation]
+  DS[Design System: tokens, components, patterns, governance]
+  A11Y[Accessibility: inclusive use, keyboard, assistive tech]
+  RESP[Responsive: viewport, device, input adaptation]
+  FE[Frontend: semantic structure, behavior, styling, performance]
+  UX <--> UI
+  UX <--> IX
+  UX <--> IA
+  UI <--> IX
+  UI <--> DS
+  IX <--> A11Y
+  UI <--> A11Y
+  UI <--> RESP
+  IX <--> FE
+  DS <--> FE
+  A11Y <--> FE
+  RESP <--> FE
+  IA <--> UX
+  IA <--> UI

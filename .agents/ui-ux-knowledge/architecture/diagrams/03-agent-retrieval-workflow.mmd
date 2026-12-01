@@ -1,0 +1,21 @@
+flowchart TD
+  A[Incoming Request] --> B[Extract user goal, task, domain, constraints]
+  B --> C{Task type?}
+  C -->|Page| P[Retrieve Page Pattern]
+  C -->|Component| CP[Retrieve Component Guideline]
+  C -->|Interaction| I[Retrieve Interaction Pattern]
+  C -->|Visual review| V[Retrieve Visual Design + Evaluation]
+  C -->|Implementation| F[Retrieve Design System + Frontend]
+  P --> D[Load Project Context]
+  CP --> D
+  I --> D
+  V --> D
+  F --> D
+  D --> E[Retrieve relevant UX principles, IA, a11y and responsive articles]
+  E --> G[Compare alternatives and trade-offs]
+  G --> H[Record decision + article IDs]
+  H --> J[Design / Implement]
+  J --> K[Run relevant checklists]
+  K --> L{Critical issue?}
+  L -->|Yes| G
+  L -->|No| M[Deliver result + note knowledge gaps]

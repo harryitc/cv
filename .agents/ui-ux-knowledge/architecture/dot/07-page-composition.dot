@@ -1,0 +1,36 @@
+digraph "Page Composition Model" {
+	bgcolor=white fontcolor="#1f2937" fontname=Arial fontsize=18 label="Page Composition Model" labelloc=t nodesep=0.35 pad=0.25 rankdir=TB ranksep=0.55 splines=ortho
+	node [color="#64748b" fillcolor="#f8fafc" fontcolor="#0f172a" fontname=Arial fontsize=10 margin="0.16,0.10" penwidth=1.1 shape=box style="rounded,filled"]
+	edge [arrowsize=0.75 color="#64748b" fontcolor="#475569" fontname=Arial fontsize=9 penwidth=1.15]
+	page [label="Page Pattern
+(e.g. Listing Page)" color="#60a5fa" fillcolor="#eff6ff"]
+	header [label="Page Header
+Title • Context • Primary Action" color="#4ade80" fillcolor="#f0fdf4"]
+	page -> header
+	toolbar [label="Toolbar
+Search • Filters • View Options" color="#4ade80" fillcolor="#f0fdf4"]
+	page -> toolbar
+	content [label="Main Content
+Table • Cards • Chart • Form" color="#4ade80" fillcolor="#f0fdf4"]
+	page -> content
+	support [label="Supporting Info
+Summary • Help • Metadata" color="#4ade80" fillcolor="#f0fdf4"]
+	page -> support
+	states [label="Page States
+Loading • Empty • Error • Success" color="#4ade80" fillcolor="#f0fdf4"]
+	page -> states
+	comp [label="Component Guidelines" color="#f59e0b" fillcolor="#fef3c7"]
+	interaction [label="Interaction Patterns" color="#f59e0b" fillcolor="#fef3c7"]
+	visual [label="Visual Hierarchy & Content Rules" color="#f59e0b" fillcolor="#fef3c7"]
+	feedback [label="Feedback / State Guidelines" color="#f59e0b" fillcolor="#fef3c7"]
+	cross [label="Accessibility • Responsive • Project Design System" color="#8b5cf6" fillcolor="#ede9fe"]
+	content -> comp
+	toolbar -> interaction
+	header -> visual
+	states -> feedback
+	header -> cross [style=dashed]
+	toolbar -> cross [style=dashed]
+	content -> cross [style=dashed]
+	support -> cross [style=dashed]
+	states -> cross [style=dashed]
+}

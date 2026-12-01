@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Reviewed: Expert review completed
+  Reviewed --> Verified: Evidence / standard checked
+  Reviewed --> Draft: Changes requested
+  Verified --> Reviewed: Re-review needed
+  Reviewed --> Deprecated: Replaced / no longer suitable
+  Verified --> Deprecated: Standard / context changed
+  Deprecated --> [*]
